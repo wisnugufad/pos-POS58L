@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>🖨️ Web Thermal Printer</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    button { padding: 15px 30px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>🖨️ Thermal Printer</h1>
+  <button onclick="handlePrint()">Cetak Struk</button>
+
+  <script>
+    async function handlePrint() {
+      const res = await fetch('/print', { method: 'POST' });
+      const msg = await res.text();
+      alert(msg);
+    }
+  </script>
+</body>
+</html>
